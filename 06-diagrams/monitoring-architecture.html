@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Firewall Monitoring Architecture</title>
+    <style>
+        body {
+            background: #0a0e1a;
+            font-family: Arial, sans-serif;
+            padding: 2rem;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        h1 { color: #ffa500; }
+        .component {
+            display: inline-block;
+            background: #1a2332;
+            border: 1px solid #ffa500;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px;
+            width: 200px;
+        }
+        .arrow {
+            font-size: 2rem;
+            color: #ffa500;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .metrics {
+            background: #0f1622;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 30px;
+            text-align: left;
+        }
+        .green { color: #4ade80; }
+        .red { color: #ef4444; }
+        .blue { color: #3b82f6; }
+        .intro {
+            background: #1a2332;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .intro-name { font-size: 24px; color: #ffa500; }
+        .cert-badge {
+            display: inline-block;
+            background: #ffa50020;
+            border: 1px solid #ffa500;
+            padding: 5px 10px;
+            border-radius: 20px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="intro">
+        <div class="intro-name">Israr Sadaq</div>
+        <div>Network Administrator | CCNA | CCNP (In Progress)</div>
+        <div>📧 israrsadaq057@gmail.com | 📱 +49 15215267799</div>
+        <div>
+            <span class="cert-badge">CCNA Certified</span>
+            <span class="cert-badge">CCNP In Progress</span>
+            <span class="cert-badge">Network Security</span>
+            <span class="cert-badge">Monitoring Expert</span>
+        </div>
+    </div>
+
+    <h1>🔥 Firewall Monitoring Architecture</h1>
+
+    <div class="component">🖥️ Firewall<br>Linux iptables</div>
+    <div class="arrow">→</div>
+    <div class="component">📊 Node Exporter<br>Port 9100</div>
+    <div class="arrow">→</div>
+    <div class="component">💾 Prometheus<br>Port 9090</div>
+    <div class="arrow">→</div>
+    <div class="component">📈 Grafana<br>Port 3000</div>
+
+    <div class="metrics">
+        <h3>📊 Metrics Collected:</h3>
+        <p><span class="green">✅ CPU Usage</span> <span class="blue">✅ Memory Usage</span> <span class="green">✅ Disk Usage</span></p>
+        <p><span class="blue">✅ WAN Traffic (In/Out)</span> <span class="green">✅ Packets per second</span> <span class="red">✅ Dropped Packets</span></p>
+        <p><span class="green">✅ Active Connections</span> <span class="blue">✅ Connection Tracking</span> <span class="red">✅ System Uptime</span></p>
+    </div>
+
+    <div class="metrics">
+        <h3>📋 Alerts Configured:</h3>
+        <p>🔴 High CPU (&gt;80%) | 🔴 High Memory (&gt;85%) | 🔴 Low Disk Space (&lt;10%)</p>
+        <p>🟡 High Packet Drop Rate | 🔴 Firewall Down | 🟡 High Connection Tracking Usage</p>
+    </div>
+
+    <div style="margin-top: 30px;">
+        <p>Grafana Dashboard: <span class="green">http://localhost:3000</span> (admin/admin)</p>
+        <p>Prometheus: <span class="blue">http://localhost:9090</span></p>
+    </div>
+</div>
+</body>
+</html>

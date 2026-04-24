@@ -1,0 +1,57 @@
+# Alert Rules for Firewall Monitoring
+# Author: Israr Sadaq
+
+groups:
+  - name: firewall_alerts
+    interval: 30s
+    rules:
+
+      # High CPU usage
+      - alert: HighCPUUsage
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage on firewall"
+          description: "CPU usage is {{ $value }}% for more than 5 minutes"
+
+      # High memory usage
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage on firewall"
+          description: "Memory usage is {{ $value }}%"
+
+      # Low disk space
+      - alert: LowDiskSpace
+        expr: (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) * 100 < 10
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Low disk space on firewall"
+          description: "Only {{ $value }}% free on root partition"
+
+      # High packet drop rate
+      - alert: HighPacketDropRate
+        expr: rate(node_network_receive_drop_total{device="eth0"}[5m]) > 100
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High packet drop rate on WAN interface"
+          description: "Dropping {{ $value }} packets per second"
+
+      # Firewall down
+      - alert: FirewallDown
+        expr: up{job="node_exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Firewall is down"
+          description: "Firewall has been unreachable for 1 minute"

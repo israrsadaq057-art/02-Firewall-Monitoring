@@ -1,0 +1,45 @@
+# Prometheus Configuration for Firewall Monitoring
+# Author: Israr Sadaq
+# Local Testing with Docker Compose
+
+global:
+  scrape_interval: 15s     # How often to scrape targets
+  evaluation_interval: 15s # How often to evaluate rules
+  scrape_timeout: 10s      # How long to wait for a scrape
+
+# Alertmanager configuration (optional for now)
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+# Rule files for alerts
+rule_files:
+  - "../03-alert-rules/alert-rules.yml"
+
+# Scrape configurations
+scrape_configs:
+  # Scrape Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          job: 'prometheus'
+          instance: 'prometheus-server'
+
+  # Scrape Node Exporter (firewall metrics)
+  - job_name: 'node_exporter'
+    scrape_interval: 10s
+    static_configs:
+      - targets: ['node_exporter:9101']
+        labels:
+          job: 'node_exporter'
+          instance: 'firewall'
+          location: 'datacenter'
+
+  # Scrape Docker containers (optional)
+  - job_name: 'docker'
+    static_configs:
+      - targets: ['localhost:9323']
+        labels:
+          job: 'docker'
