@@ -1,18 +1,17 @@
-\# Firewall Monitoring System
+# Firewall Monitoring System
 
 
 
-\## Author: Israr Sadaq | CCNA | CCNP (In Progress)
+## Author: Israr Sadaq | CCNA | CCNP | Masters in Information and Communication Engineering 
 
 
 
-\## Overview
+## Overview
 
 Complete monitoring solution for enterprise firewall using Prometheus, Grafana, and Node Exporter.
 
 
-
-\## Architecture
+## Architecture
 
 
 
@@ -32,13 +31,11 @@ System metrics Time-series Visualization
 
 
 
-\## What We Monitor
+## What We Monitor
 
 
 
 | Category | Metrics |
-
-|----------|---------|
 
 | \*\*Traffic\*\* | Bandwidth (bps), packets per second, active connections |
 
@@ -52,13 +49,11 @@ System metrics Time-series Visualization
 
 
 
-\## Components
+## Components
 
 
 
 | Component | Port | Purpose |
-
-|-----------|------|---------|
 
 | Node Exporter | 9100 | System metrics collection |
 
@@ -68,15 +63,13 @@ System metrics Time-series Visualization
 
 
 
-\## Quick Start
+## Quick Start
 
 
 
-\### Install Node Exporter on Firewall
+### Install Node Exporter on Firewall
 
-`
-
-wget https://github.com/prometheus/node\_exporter/releases/download/v1.7.0/node\_exporter-1.7.0.linux-amd64.tar.gz
+`https://github.com/prometheus/node\_exporter/releases/download/v1.7.0/node\_exporter-1.7.0.linux-amd64.tar.gz
 
 tar xvf node\_exporter-1.7.0.linux-amd64.tar.gz
 
@@ -88,11 +81,11 @@ sudo vi /etc/systemd/system/node\_exporter.service
 
 
 
-\## Start Prometheus and Grafana (Docker)
+## Start Prometheus and Grafana (Docker)
 
 docker-compose up -d
 
-\## Access Grafana
+## Access Grafana
 
 URL: http://localhost:3000
 
@@ -100,7 +93,7 @@ Login: admin / admin
 
 
 
-\## Repository Structure
+## Repository Structure
 
 
 
@@ -140,13 +133,13 @@ Login: admin / admin
 
 ```
 
-\## GitHub Repository
+## GitHub Repository
 
 https://github.com/israrsadaq057-art/firewall-monitoring
 
 
 
-\## Contact
+## Contact
 
 Email: israrsadaq057@gmail.com
 
